@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتيب مشروع فهمني | قسم تكنولوجيا التعليم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: rgba(79, 70, 229, 0.09);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --bg: #eef2ff;
+      --page-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    /* شريط الأدوات العلوي */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .toolbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-chip {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 10px;
+      padding: 0.48rem 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      border: none;
+    }
+
+    /* حاوية صفحات الكتيب */
+    .booklet-wrap {
+      max-width: 210mm;
+      margin: 1.5rem auto 3rem;
+      padding-inline: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .sheet {
+      position: relative;
+      background: var(--page-bg);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 18px 45px rgba(30, 41, 59, 0.1);
+      padding: 15mm 15mm 13mm;
+      min-height: 268mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--teal), var(--amber));
+    }
+
+    /* الغلاف - الصفحة الأولى */
+    .cover-sheet {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.12), transparent 42%),
+        radial-gradient(circle at 86% 84%, rgba(13, 148, 136, 0.14), transparent 45%),
+        #ffffff;
+      text-align: center;
+      justify-content: space-between;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+    }
+
+    .cover-center {
+      margin-block: auto;
+      padding-block: 2rem;
+    }
+
+    .cover-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1.4rem;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 38px rgba(79, 70, 229, 0.28);
+      transform: rotate(-4deg);
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-size: 3.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--primary-dark), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+    }
+
+    .cover-en {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-top: 0.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cover-subtitle {
+      max-width: 540px;
+      margin: 1.1rem auto 1.8rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cover-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .pill-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cover-footer-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .cover-footer-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .cover-footer-card strong {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    /* رأس الصفحات الداخلية */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .page-num-badge {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .lead-box {
+      background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.95rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.78rem 0.9rem;
+      background: #f8fafc;
+    }
+
+    .info-card h3 {
+      margin: 0 0 0.28rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .goal-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .goal-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      background: #ffffff;
+    }
+
+    .goal-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .goal-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .goal-item p {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* جدول المشكلات والحلول */
+    .problem-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .problem-table th,
+    .problem-table td {
+      border: 1px solid var(--border);
+      padding: 0.72rem 0.8rem;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .problem-table th {
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .problem-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .prob-title {
+      font-weight: 800;
+      color: #b91c1c;
+    }
+
+    .sol-title {
+      font-weight: 800;
+      color: #0f766e;
+    }
+
+    /* المعمارية التقنية */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .flow-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .flow-step span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .tech-stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .tech-stack-table th,
+    .tech-stack-table td {
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.6rem;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .tech-stack-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #f1f5f9;
+      padding: 0.08rem 0.36rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--primary-dark);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .ltr-iso {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* تذييل الصفحة */
+    .sheet-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-lg {
+      width: 44px;
+      height: 44px;
+    }
+
+    @media (max-width: 600px) {
+      .sheet {
+        padding: 1.25rem;
+        min-height: auto;
+      }
+      .grid-2,
+      .cover-footer-card,
+      .arch-flow {
+        grid-template-columns: 1fr;
+      }
+      .cover-title {
+        font-size: 2.4rem;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .booklet-wrap {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .arch-flow {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .sheet {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        height: 279mm;
+        min-height: 279mm;
+        max-height: 279mm;
+        padding: 11mm 12mm 10mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-title">
+        <i data-lucide="book-open-text" class="icon-sm"></i>
+        <span>كتيب مشروع «فهمني» — قسم تكنولوجيا التعليم</span>
+      </div>
+
+      <nav class="toolbar-nav" aria-label="صفحات الكتيب">
+        <a class="nav-chip" href="#page-1">1. اسم المشروع</a>
+        <a class="nav-chip" href="#page-2">2. الفكرة</a>
+        <a class="nav-chip" href="#page-3">3. الهدف</a>
+        <a class="nav-chip" href="#page-4">4. المشكلات والحلول</a>
+        <a class="nav-chip" href="#page-5">5. الشرح التكنولوجي</a>
+      </nav>
+
+      <div class="toolbar-actions">
+        <a class="btn" href="index.html">
+          <i data-lucide="arrow-right" class="icon-sm"></i>
+          <span>فتح المنصة</span>
+        </a>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          <i data-lucide="printer" class="icon-sm"></i>
+          <span>طباعة / حفظ PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="booklet-wrap">
+    <!-- ==================== الصفحة 1: اسم المشروع والغلاف ==================== -->
+    <section id="page-1" class="sheet cover-sheet">
+      <div class="cover-top">
+        <span>قسم تكنولوجيا التعليم • مشروع منصة رقمية متكاملة</span>
+        <span>الكتيب التعريفي الرسمي</span>
+      </div>
+
+      <div class="cover-center">
+        <div class="cover-emblem" aria-hidden="true">
+          <i data-lucide="brain-circuit" class="icon-lg"></i>
+        </div>
+
+        <div class="cover-kicker">
+          <i data-lucide="sparkles" class="icon-sm"></i>
+          <span>منصة تعليمية ذكية وتفاعلية</span>
+        </div>
+
+        <h1 class="cover-title">فهمني</h1>
+        <div class="cover-en">FAHHEMNI SMART EDTECH PLATFORM</div>
+
+        <p class="cover-subtitle">
+          بيئة تعلّم إلكترونية تفاعلية تحوّل الدروس النظرية والنصوص الجامدة إلى رحلة تعلم متكاملة
+          متعددة الوسائط، مصممة خصيصاً لخدمة طلاب ومعلمي <strong>قسم تكنولوجيا التعليم</strong>.
+        </p>
+
+        <div class="cover-tags">
+          <span class="pill-tag">نموذج ADDIE</span>
+          <span class="pill-tag">أنماط التعلم VARK</span>
+          <span class="pill-tag">التعلم المصغّر Micro-learning</span>
+          <span class="pill-tag">الاستذكار النشط 3D</span>
+          <span class="pill-tag">التلعيب Gamification</span>
+          <span class="pill-tag">الذكاء الاصطناعي Gemini</span>
+        </div>
+      </div>
+
+      <div class="cover-footer-card">
+        <div>
+          <small>التخصص الأكاديمي</small>
+          <strong>قسم تكنولوجيا التعليم</strong>
+        </div>
+        <div>
+          <small>مستودع المشروع على GitHub</small>
+          <strong class="ltr-iso" style="font-size: 0.78rem;">github.com/mariem3laaeliwa-hub/fahhemni-platform</strong>
+        </div>
+        <div>
+          <small>دليل الصفحات</small>
+          <strong>5 صفحات تعريفية وتقنية</strong>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>كتيب مشروع منصة «فهمني»</span>
+        <span>صفحة 1 من 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== الصفحة 2: فكرة المشروع ==================== -->
+    <section id="page-2" class="sheet">
+      <div>
+        <div class="page-header">
+          <div>
+            <span class="section-badge">
+              <i data-lucide="lightbulb" class="icon-sm"></i>
+              <span>المحور الأول</span>
+            </span>
+            <h2>فكرة المشروع</h2>
+          </div>
+          <span class="page-num-badge">صفحة 2</span>
+        </div>
+
+        <div class="lead-box">
+          تقوم فكرة منصة <strong>«فهمني»</strong> على تحويل أي نص تعليمي أو فقرة دراسية تقليدية (أو ملف نصي)
+          خلال ثوانٍ إلى <strong>تجربة تعلم تفاعلية شاملة</strong>، تجمع بين مبادئ التصميم التعليمي في قسم تكنولوجيا التعليم
+          وقدرات التخصيص الذكي والوسائط المتعددة.
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3><i data-lucide="wand-sparkles" class="icon-sm"></i> استوديو تحويل الدرس</h3>
+            <p>
+              يُدخل المعلم أو الطالب عنوان الدرس ونصه (أو يرفع ملف <code>.txt</code> أو يختار درساً جاهزاً)،
+              ليقوم المحرك بتقسيم الدرس وتهيئته وفق المرحلة الدراسية المستهدفة.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3><i data-lucide="sliders-horizontal" class="icon-sm"></i> تكييف أنماط التعلم (VARK)</h3>
+            <p>
+              تُعرض كل بطاقة فهم بأربعة أساليب قابلة للتبديل اللحظي: بصري بالخرائط، سمعي/قصصي مع قراءة صوتية،
+              قرائي منظم بالنقاط، وتطبيقي بنشاط عملي.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3><i data-lucide="git-fork" class="icon-sm"></i> خريطة مفاهيم ومحاكاة قرار</h3>
+            <p>
+              تُنشئ المنصة خريطة ذهنية تفاعلية تربط الفكرة المركزية بفروعها، يليها مختبر محاكاة يضع المتعلم
+              أمام موقف تطبيقي وتغذية راجعة فورية.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3><i data-lucide="gallery-vertical-end" class="icon-sm"></i> استذكار 3D واختبار وتغذية راجعة</h3>
+            <p>
+              تحتوي التجربة على بطاقات استذكار ثلاثية الأبعاد (Active Recall)، واختبار ذكي بنقاط الخبرة (XP)
+              وشارات الإنجاز، مع لوحة تغذية راجعة تشخيصية ومرشد ذكي عائم وشهادة إتمام.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-card" style="background: #fff;">
+          <h3><i data-lucide="layout-dashboard" class="icon-sm"></i> الربط الأكاديمي بنموذج ADDIE</h3>
+          <p>
+            لا تكتفي «فهمني» بعرض الدرس للطالب، بل تخصص تبويباً كاملاً للوحة التصميم التعليمي <strong>(ADDIE)</strong>
+            توضح تلقائياً كيف مُثّلت مراحل التحليل والتصميم والتطوير والتنفيذ والتقويم داخل الدرس الحالي، مما يجعلها
+            أداة تطبيقية مثالية لطلاب ومشروعات تخرج قسم تكنولوجيا التعليم.
+          </p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>فكرة المشروع — منصة «فهمني»</span>
+        <span>صفحة 2 من 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== الصفحة 3: الهدف من المشروع ==================== -->
+    <section id="page-3" class="sheet">
+      <div>
+        <div class="page-header">
+          <div>
+            <span class="section-badge">
+              <i data-lucide="target" class="icon-sm"></i>
+              <span>المحور الثاني</span>
+            </span>
+            <h2>الهدف من المشروع</h2>
+          </div>
+          <span class="page-num-badge">صفحة 3</span>
+        </div>
+
+        <div class="lead-box">
+          تهدف منصة <strong>«فهمني»</strong> إلى سد الفجوة بين النظريات التربوية التي يدرسها طلاب قسم تكنولوجيا التعليم
+          وبين التطبيق الرقمي العملي الذي يرفع جودة الفهم لدى المتعلمين.
+        </div>
+
+        <ul class="goal-list">
+          <li class="goal-item">
+            <span class="goal-num">1</span>
+            <div>
+              <strong>تحويل التصميم التعليمي (ADDIE) إلى تطبيق حي ملموس</strong>
+              <p>تمكين طلاب قسم تكنولوجيا التعليم من معاينة مراحل التصميم التعليمي الخمس مطبّقة آلياً على أي محتوى دراسي مع إمكانية طباعة التقرير.</p>
+            </div>
+          </li>
+          <li class="goal-item">
+            <span class="goal-num">2</span>
+            <div>
+              <strong>مراعاة الفروق الفردية بين المتعلمين (نموذج VARK)</strong>
+              <p>تقديم الدرس الواحد بأربعة مداخل تعليمية (بصري، سمعي، قرائي، حركي) ليختار كل متعلم الأسلوب الأنسب لقدراته.</p>
+            </div>
+          </li>
+          <li class="goal-item">
+            <span class="goal-num">3</span>
+            <div>
+              <strong>تقليل الحمل المعرفي وتعزيز الفهم العميق</strong>
+              <p>تطبيق استراتيجية التعلم المصغّر (Micro-learning) والاستذكار النشط (Active Recall) بدلاً من الحفظ الآلي للنصوص الطويلة.</p>
+            </div>
+          </li>
+          <li class="goal-item">
+            <span class="goal-num">4</span>
+            <div>
+              <strong>رفع الدافعية للتعلم عبر التلعيب (Gamification)</strong>
+              <p>تحفيز الطالب عبر شريط تقدم مرئي، نقاط خبرة (XP)، شارات إنجاز، احتفالية إنهاء الاختبار، وشهادة إنجاز قابلة للتخصيص والطباعة.</p>
+            </div>
+          </li>
+          <li class="goal-item">
+            <span class="goal-num">5</span>
+            <div>
+              <strong>دعم الدمج التعليمي وإتاحة الوصول (Accessibility)</strong>
+              <p>توفير قراءة صوتية عربية بالاعتماد على تقنيات المتصفح، ومظهر ليلي/نهاري مريح للعين، وواجهة عربية متجاوبة على جميع الأجهزة.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>الهدف من المشروع — منصة «فهمني»</span>
+        <span>صفحة 3 من 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== الصفحة 4: المشكلات التي حلها المشروع ==================== -->
+    <section id="page-4" class="sheet">
+      <div>
+        <div class="page-header">
+          <div>
+            <span class="section-badge">
+              <i data-lucide="shield-check" class="icon-sm"></i>
+              <span>المحور الثالث</span>
+            </span>
+            <h2>المشكلات التي يعالجها ويحلها المشروع</h2>
+          </div>
+          <span class="page-num-badge">صفحة 4</span>
+        </div>
+
+        <div class="lead-box">
+          جاء تصميم منصة <strong>«فهمني»</strong> استجابةً لمجموعة من التحديات الواقعية التي يواجهها المعلمون، الطلاب،
+          ومصممو المناهج في بيئات التعلم التقليدية والإلكترونية.
+        </div>
+
+        <table class="problem-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">المشكلة التربوية / التقنية</th>
+              <th style="width: 36%;">أثرها في الواقع التعليمي</th>
+              <th style="width: 40%;">الحل الذي قدمته منصة «فهمني»</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="prob-title">1. الجفاف النصي والحمل المعرفي</td>
+              <td>اعتماد الكتب والملخصات على فقرات نصية طويلة تسبب الملل وتشتت انتباه المتعلم.</td>
+              <td class="sol-title">تجزئة الدرس إلى بطاقات فهم مصغّرة (Micro-cards) مع تشبيهات ذهنية وخريطة مفاهيم تفاعلية.</td>
+            </tr>
+            <tr>
+              <td class="prob-title">2. أسلوب الشرح الواحد للجميع</td>
+              <td>إهمال الفروق الفردية بين المتعلم البصري والسمعي والقرائي والتطبيقي داخل الفصل الواحد.</td>
+              <td class="sol-title">مبدّل أنماط لحظي (Live VARK Switcher) يعيد صياغة كل بطاقة بأربعة أساليب وقراءة صوتية فورية.</td>
+            </tr>
+            <tr>
+              <td class="prob-title">3. صعوبة إنتاج دروس تفاعلية</td>
+              <td>يستغرق المعلم أو طالب تكنولوجيا التعليم وقتاً طويلاً لتحويل نص درس إلى برمجية واختبار ومحاكاة.</td>
+              <td class="sol-title">محرك تحويل آلي يبني البطاقات والخريطة والسيناريو والاختبار ولوحة ADDIE بضغطة زر.</td>
+            </tr>
+            <tr>
+              <td class="prob-title">4. غياب التغذية الراجعة الفورية</td>
+              <td>تأخر تصحيح الاختبارات وعدم معرفة الطالب لسبب خطئه أثناء المذاكرة الذاتية.</td>
+              <td class="sol-title">تصحيح فوري مع تفسير تربوي لكل اختيار في المحاكاة والاختبار، بالإضافة لمرشد ذكي عائم للأسئلة.</td>
+            </tr>
+            <tr>
+              <td class="prob-title">5. قيود الإنترنت وتكلفة الـ AI</td>
+              <td>توقف بعض المنصات عند غياب الإنترنت أو الحاجة لمفاتيح مدفوعة لواجهات الذكاء الاصطناعي.</td>
+              <td class="sol-title">معمارية هجينة تعمل محلياً ومجاناً بنسبة 100% في المتصفح، مع خيار ربط Gemini API لمن يريد توليـداً متقدماً.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>المشكلات والحلول — منصة «فهمني»</span>
+        <span>صفحة 4 من 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== الصفحة 5: شرح المشروع كتكنولوجيا ==================== -->
+    <section id="page-5" class="sheet">
+      <div>
+        <div class="page-header">
+          <div>
+            <span class="section-badge">
+              <i data-lucide="cpu" class="icon-sm"></i>
+              <span>المحور الرابع</span>
+            </span>
+            <h2>شرح المشروع كتكنولوجيا وبنية برمجية</h2>
+          </div>
+          <span class="page-num-badge">صفحة 5</span>
+        </div>
+
+        <div class="lead-box">
+          تعتمد منصة <strong>«فهمني»</strong> على بنية ويب أمامية خفيفة وسريعة (Client-Side Architecture) لا تتطلب خوادم معقدة،
+          وتدمج بين <strong>المعالجة التربوية المحلية</strong> و<strong>واجهات المتصفح الحديثة</strong> والذكاء الاصطناعي الاختياري.
+        </div>
+
+        <div class="arch-flow">
+          <div class="flow-step">
+            <strong>1. طبقة الإدخال</strong>
+            <span>نص مباشر، رفع ملف <code>.txt</code>، أو مكتبة الدروس الجاهزة</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. المحرك الهجين</strong>
+            <span>المحلل المحلي أو <code>Gemini 2.5 Flash</code> عبر JSON</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. وحدة التفاعل</strong>
+            <span>بطاقات VARK، خريطة مفاهيم، محاكاة، 3D Flip واختبار</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. التحليلات والتقويم</strong>
+            <span>حفظ <code>localStorage</code>، لوحة ADDIE، شهادة وتصدير PDF</span>
+          </div>
+        </div>
+
+        <table class="tech-stack-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">المكوّن التكنولوجي</th>
+              <th style="width: 30%;">التقنية / الأداة المستخدمة</th>
+              <th style="width: 44%;">الدور الوظيفي داخل المنصة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الواجهة والتصميم</strong></td>
+              <td><span class="code-pill">HTML5 RTL</span> + <span class="code-pill">CSS3 Glassmorphism</span> + <span class="code-pill">Tailwind CSS</span></td>
+              <td>بناء واجهة عربية بالكامل (RTL) بتصميم زجاجي حديث، وضع ليلي/نهاري، وتجاوب كامل مع الجوال والحاسوب.</td>
+            </tr>
+            <tr>
+              <td><strong>الأيقونات والحركات</strong></td>
+              <td><span class="code-pill">Lucide Icons</span> + <span class="code-pill">Animate.css</span> + <span class="code-pill">CSS 3D Transforms</span></td>
+              <td>أيقونات متجهية واضحة، بطاقات استذكار ثلاثية الأبعاد (RotateY 180°)، ومؤثرات احتفالية (Confetti).</td>
+            </tr>
+            <tr>
+              <td><strong>المحرك الذكي المحلي</strong></td>
+              <td><span class="code-pill">engine.js</span> <span class="ltr-iso">(JavaScript ES6+)</span></td>
+              <td>استخلاص الجمل والمفاهيم المفتاحية، وتوليد البطاقات والخريطة والاختبار ولوحة ADDIE دون الحاجة لخادم.</td>
+            </tr>
+            <tr>
+              <td><strong>التكامل مع AI الحقيقي</strong></td>
+              <td><span class="code-pill">Google Gemini API</span> <span class="ltr-iso">(Fetch + JSON)</span></td>
+              <td>خيار اختياري يربط المنصة بنموذج <span class="code-pill">gemini-2.5-flash</span> لإنتاج هياكل JSON تعليمية مخصصة لأي نص.</td>
+            </tr>
+            <tr>
+              <td><strong>واجهات الويب <span class="ltr-iso">(Web APIs)</span></strong></td>
+              <td><span class="code-pill">Web Speech API</span> + <span class="code-pill">localStorage</span> + <span class="code-pill">FileReader</span></td>
+              <td>القراءة الصوتية العربية للبطاقات، حفظ نقاط XP والشارات والاسم محلياً، واستيراد نصوص الدروس من الملفات.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-card" style="margin-top: 0.75rem; background: #fff;">
+          <h3><i data-lucide="folder-tree" class="icon-sm"></i> هيكلة ملفات المشروع ورابط GitHub</h3>
+          <p style="margin-bottom: 0.35rem;">
+            <span class="code-pill">index.html</span> الواجهة •
+            <span class="code-pill">styles.css</span> الهوية البصرية •
+            <span class="code-pill">data.js</span> الدروس الجاهزة •
+            <span class="code-pill">engine.js</span> المحرك والـ AI •
+            <span class="code-pill">app.js</span> التفاعلات •
+            <span class="code-pill">booklet.html</span> الكتيب.
+          </p>
+          <p>
+            <strong>حساب GitHub:</strong>
+            <a class="ltr-iso" href="https://github.com/mariem3laaeliwa-hub" target="_blank" rel="noopener">https://github.com/mariem3laaeliwa-hub</a>
+            • <strong>المستودع:</strong>
+            <a class="ltr-iso" href="https://github.com/mariem3laaeliwa-hub/fahhemni-platform" target="_blank" rel="noopener">https://github.com/mariem3laaeliwa-hub/fahhemni-platform</a>
+          </p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>الشرح التكنولوجي — منصة «فهمني»</span>
+        <span>صفحة 5 من 5</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فهمني | المنصة التعليمية الذكية التفاعلية</title>
+
+  <!-- الخطوط الأونلاين من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- مكتبة Animate.css للحركات الجاهزة -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "IBM Plex Sans Arabic", "Tajawal", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- مكتبة أيقونات Lucide Vector Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- خلفية الأضواء الزجاجية المتحركة -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+
+  <!-- شريط التنقل العلوي الزجاجي -->
+  <header class="topbar glass-bar">
+    <div class="container topbar-inner">
+      <div class="brand" id="goHomeBtn" role="button" tabindex="0">
+        <div class="brand-logo tilted-badge" aria-hidden="true">
+          <i data-lucide="brain-circuit" class="icon-md"></i>
+        </div>
+        <div>
+          <span class="brand-name">فهمني</span>
+          <span class="brand-tag">تكنولوجيا التعليم الذكية</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills glass-surface" aria-label="التنقل الرئيسي">
+        <button class="nav-pill active" data-view="studio" type="button">
+          <i data-lucide="wand-sparkles" class="icon-sm"></i>
+          <span>استوديو تحويل الدرس</span>
+        </button>
+        <button class="nav-pill" data-view="experience" id="navExperienceBtn" type="button">
+          <i data-lucide="layers" class="icon-sm"></i>
+          <span>التجربة التفاعلية</span>
+        </button>
+        <button class="nav-pill" data-view="addie" type="button">
+          <i data-lucide="layout-dashboard" class="icon-sm"></i>
+          <span>لوحة التصميم (ADDIE)</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="icon-btn glass-btn" href="booklet.html" title="كتيب المشروع التعريفي">
+          <i data-lucide="book-open-text" class="icon-sm"></i>
+          <span class="btn-text-sm">كتيب المشروع</span>
+        </a>
+        <div class="xp-badge" title="نقاط الخبرة التعليمية">
+          <i data-lucide="award" class="icon-sm"></i>
+          <span id="xpCount">0</span>
+          <span class="xp-label">XP</span>
+        </div>
+        <button class="icon-btn glass-btn" id="aiSettingsBtn" type="button" title="إعدادات الذكاء الاصطناعي (Gemini)">
+          <i data-lucide="sparkles" class="icon-sm"></i>
+          <span class="btn-text-sm" id="aiModeLabel">الوضع التفاعلي</span>
+        </button>
+        <button class="icon-btn glass-btn" id="themeToggleBtn" type="button" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">
+          <i data-lucide="moon" class="icon-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- القسم الأول: استوديو تحويل الدرس -->
+    <section id="view-studio" class="view active">
+      <div class="hero-card glass-tilted-hero animate__animated animate__fadeInDown">
+        <div class="hero-glow-stripe" aria-hidden="true"></div>
+        <div class="hero-badge">
+          <i data-lucide="graduation-cap" class="icon-sm"></i>
+          <span>مشروع تكنولوجيا التعليم • التعلم التفاعلي بالذكاء الاصطناعي</span>
+        </div>
+        <h1>حوّل أي درس صعب إلى <span class="gradient-text">تجربة تعليمية ذكية وتفاعلية</span></h1>
+        <p class="hero-subtitle">
+          أدخل نص الدرس أو اختر نموذجاً جاهزاً، وسيقوم محرك <strong>فهمني</strong> بتصميم رحلة تعلم متكاملة
+          وفق نموذج <strong>ADDIE</strong> وأنماط التعلم <strong>VARK</strong>: بطاقات فهم مصغّرة، خريطة ذهنية، سيناريو محاكاة، واختبار ذكي.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- صندوق إدخال الدرس -->
+        <div class="card glass-card tilted-card animate__animated animate__fadeInUp">
+          <div class="card-header">
+            <h2>
+              <i data-lucide="file-pen-line" class="icon-md accent-icon"></i>
+              <span>1. أدخل محتوى الدرس</span>
+            </h2>
+            <span class="step-hint">نص، تعريفات، أو خطوات درس</span>
+          </div>
+
+          <div class="form-group">
+            <label for="lessonTitle">عنوان الدرس</label>
+            <input
+              type="text"
+              id="lessonTitle"
+              placeholder="مثال: البناء الضوئي، الشبكات العصبية، نموذج ADDIE..."
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stageSelect">المرحلة / الفئة المستهدفة</label>
+              <select id="stageSelect">
+                <option value="عام">تعليم عام / كل المراحل</option>
+                <option value="ابتدائي">المرحلة الابتدائية (أسلوب مبسط ومرح)</option>
+                <option value="إعدادي">المرحلة الإعدادية</option>
+                <option value="ثانوي">المرحلة الثانوية</option>
+                <option value="جامعي">المرحلة الجامعية / تربية نوعية</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="varkSelect">نمط التعلم المفضل (VARK)</label>
+              <select id="varkSelect">
+                <option value="visual">بصري (Visual) - تشبيهات وخرائط</option>
+                <option value="auditory">سمعي/قصصي (Auditory) - حكاية وصوت</option>
+                <option value="read">قرائي/منطقي (Read/Write) - ملخص منظم</option>
+                <option value="kinesthetic">تطبيقي/حركي (Kinesthetic) - سيناريو وتجربة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="lessonBody">نص الدرس أو المفاهيم الأساسية</label>
+              <label class="file-upload-pill" for="lessonFileInput">
+                <i data-lucide="upload" class="icon-sm"></i>
+                <span>رفع ملف نصي (.txt)</span>
+                <input type="file" id="lessonFileInput" accept=".txt,.md,.csv" hidden />
+              </label>
+            </div>
+            <textarea
+              id="lessonBody"
+              rows="7"
+              placeholder="الصق هنا فقرة من الكتاب المدرسي أو المحاضرة التي تجد صعوبة في فهمها... (أو ارفع ملفاً نصياً / اختر أحد الدروس الجاهزة لتجربة فورية)"
+            ></textarea>
+          </div>
+
+          <div class="studio-actions">
+            <button id="transformBtn" class="btn btn-primary btn-lg shimmer-btn" type="button">
+              <i data-lucide="wand-2" class="icon-md"></i>
+              <span>حوّل الدرس إلى تجربة تفاعلية</span>
+            </button>
+            <button id="clearBtn" class="btn btn-ghost" type="button">
+              <i data-lucide="eraser" class="icon-sm"></i>
+              <span>مسح الحقول</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- مكتبة الدروس الجاهزة للتجربة السريعة -->
+        <aside class="card glass-card tilted-card animate__animated animate__fadeInUp animate__delay-1s">
+          <div class="card-header">
+            <h2>
+              <i data-lucide="library-big" class="icon-md accent-icon"></i>
+              <span>2. أو جرّب درساً جاهزاً</span>
+            </h2>
+            <span class="step-hint">اضغط للتحميل الفوري</span>
+          </div>
+          <div id="presetsList" class="presets-list"></div>
+
+          <div class="pedagogy-note glass-inset">
+            <h3>
+              <i data-lucide="lightbulb" class="icon-sm"></i>
+              <span>لماذا هذا التصميم مميز لتكنولوجيا التعليم؟</span>
+            </h3>
+            <ul>
+              <li>تطبيق فعلي لنظرية <strong>التعلم المصغّر (Micro-learning)</strong> لتقليل الحمل المعرفي.</li>
+              <li>دعم <strong>التغذية الراجعة الفورية</strong> والتعزيز الإيجابي (Gamification).</li>
+              <li>إمكانية <strong>القراءة الصوتية</strong> باللغة العربية لدعم ذوي الاحتياجات ودمج المتعلمين.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: التجربة التفاعلية للدرس -->
+    <section id="view-experience" class="view">
+      <div class="experience-header card glass-card tilted-card">
+        <div>
+          <div class="exp-meta">
+            <span class="tag" id="expStageTag">المرحلة</span>
+            <span class="tag tag-teal" id="expVarkTag">النمط</span>
+            <span class="tag tag-amber" id="expBloomTag">أهداف بلوم</span>
+          </div>
+          <h2 id="expTitle">عنوان الدرس</h2>
+          <p id="expSummary" class="exp-summary"></p>
+        </div>
+
+        <div class="progress-panel glass-inset">
+          <div class="progress-top">
+            <span>تقدمك في الدرس</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="progress-checklist" id="progressChecklist">
+            <span class="check-item" data-step="cards">بطاقات الفهم</span>
+            <span class="check-item" data-step="mindmap">الخريطة الذهنية</span>
+            <span class="check-item" data-step="scenario">المحاكي التفاعلي</span>
+            <span class="check-item" data-step="flashcards">الاستذكار 3D</span>
+            <span class="check-item" data-step="quiz">الاختبار الذكي</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويبات التجربة التفاعلية -->
+      <div class="exp-tabs" role="tablist">
+        <button class="exp-tab active" data-tab="cards" type="button">
+          <i data-lucide="layers" class="icon-sm"></i>
+          <span>1. بطاقات الفهم المصغّر</span>
+        </button>
+        <button class="exp-tab" data-tab="mindmap" type="button">
+          <i data-lucide="git-fork" class="icon-sm"></i>
+          <span>2. الخريطة الذهنية التفاعلية</span>
+        </button>
+        <button class="exp-tab" data-tab="scenario" type="button">
+          <i data-lucide="flask-conical" class="icon-sm"></i>
+          <span>3. مختبر المحاكاة والقرار</span>
+        </button>
+        <button class="exp-tab" data-tab="quiz" type="button">
+          <i data-lucide="trophy" class="icon-sm"></i>
+          <span>4. الاختبار الذكي بالتلعيب</span>
+        </button>
+        <button class="exp-tab" data-tab="flashcards" type="button">
+          <i data-lucide="gallery-vertical-end" class="icon-sm"></i>
+          <span>5. بطاقات الاستذكار 3D</span>
+        </button>
+      </div>
+
+      <!-- محتوى التبويبات -->
+      <div class="tab-panels">
+        <!-- تبويب 1: البطاقات -->
+        <div id="tab-cards" class="tab-panel active">
+          <div class="vark-switcher glass-card">
+            <span class="vark-label">
+              <i data-lucide="sliders-horizontal" class="icon-sm"></i>
+              <span>بدّل أسلوب الشرح الآن:</span>
+            </span>
+            <div class="vark-buttons" id="liveVarkSwitcher">
+              <button class="vark-btn" data-vark="visual" type="button">
+                <i data-lucide="eye" class="icon-sm"></i>
+                <span>بصري</span>
+              </button>
+              <button class="vark-btn" data-vark="auditory" type="button">
+                <i data-lucide="headphones" class="icon-sm"></i>
+                <span>سمعي/قصصي</span>
+              </button>
+              <button class="vark-btn" data-vark="read" type="button">
+                <i data-lucide="book-open" class="icon-sm"></i>
+                <span>قرائي</span>
+              </button>
+              <button class="vark-btn" data-vark="kinesthetic" type="button">
+                <i data-lucide="wrench" class="icon-sm"></i>
+                <span>تطبيقي</span>
+              </button>
+            </div>
+            <button id="speakLessonBtn" class="btn btn-outline btn-sm" type="button" title="استمع لشرح البطاقات">
+              <i data-lucide="volume-2" class="icon-sm"></i>
+              <span>استمع للشرح</span>
+            </button>
+          </div>
+
+          <div id="cardsContainer" class="cards-grid"></div>
+        </div>
+
+        <!-- تبويب 2: الخريطة الذهنية -->
+        <div id="tab-mindmap" class="tab-panel">
+          <div class="card glass-card mindmap-wrapper">
+            <div class="mindmap-header">
+              <div>
+                <h3>خريطة المفاهيم التفاعلية</h3>
+                <p>اضغط على أي عقدة لاستعراض شرحها المبسط وعلاقتها بموضوع الدرس</p>
+              </div>
+              <span class="badge-soft">
+                <i data-lucide="network" class="icon-sm"></i>
+                <span>تفاعلية • Interactive Graph</span>
+              </span>
+            </div>
+            <div class="mindmap-layout">
+              <div id="mindmapCanvas" class="mindmap-canvas glass-inset"></div>
+              <div id="mindmapInspector" class="mindmap-inspector glass-inset">
+                <h4>اختر مفهوماً من الخريطة</h4>
+                <p>انقر على أي فرع في الخريطة الذهنية لعرض الشرح المختصر والمثال التوضيحي هنا.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 3: المحاكاة والسيناريو -->
+        <div id="tab-scenario" class="tab-panel">
+          <div id="scenarioContainer" class="card glass-card scenario-card"></div>
+        </div>
+
+        <!-- تبويب 4: الاختبار الذكي -->
+        <div id="tab-quiz" class="tab-panel">
+          <div id="quizContainer" class="card glass-card quiz-card"></div>
+        </div>
+
+        <!-- تبويب 5: بطاقات الاستذكار ثلاثية الأبعاد -->
+        <div id="tab-flashcards" class="tab-panel">
+          <div class="card glass-card flashcards-header-card">
+            <div>
+              <h3>بطاقات الاستذكار النشط (Active Recall 3D)</h3>
+              <p>اضغط على أي بطاقة لقلبها واكتشاف الإجابة المبسطة ومفتاح التذكر</p>
+            </div>
+            <span class="badge-soft" id="flashcardProgressBadge">0 / 0 متقنة</span>
+          </div>
+          <div id="flashcardsGrid" class="flashcards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: لوحة التصميم التعليمي ADDIE وتحليلات التعلم -->
+    <section id="view-addie" class="view">
+      <div class="card glass-card addie-intro">
+        <div class="addie-header-row">
+          <div>
+            <h2>
+              <i data-lucide="compass" class="icon-md accent-icon"></i>
+              <span>لوحة التصميم التعليمي (ADDIE) وتحليلات التعلم</span>
+            </h2>
+            <p>
+              توضح هذه اللوحة كيف يترجم نظام <strong>فهمني</strong> الدرس الحالي إلى خطة تصميم تعليمي أكاديمية
+              معتمدة في أقسام تكنولوجيا التعليم، مع مؤشرات أداء الطالب.
+            </p>
+          </div>
+          <button id="printAddieBtn" class="btn btn-outline btn-sm no-print" type="button">
+            <i data-lucide="printer" class="icon-sm"></i>
+            <span>تصدير / طباعة التقرير</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="analytics-row" id="analyticsRow">
+        <div class="stat-card glass-card tilted-stat">
+          <span class="stat-label">مجموع نقاط الخبرة</span>
+          <strong class="stat-value" id="statXp">0 XP</strong>
+        </div>
+        <div class="stat-card glass-card tilted-stat">
+          <span class="stat-label">الدروس المكتملة</span>
+          <strong class="stat-value" id="statCompleted">0</strong>
+        </div>
+        <div class="stat-card glass-card tilted-stat">
+          <span class="stat-label">دقة الإجابات في الاختبار</span>
+          <strong class="stat-value" id="statAccuracy">—</strong>
+        </div>
+        <div class="stat-card glass-card tilted-stat">
+          <span class="stat-label">النمط التعليمي المستخدم</span>
+          <strong class="stat-value" id="statVark">بصري</strong>
+        </div>
+      </div>
+
+      <div class="card glass-card badges-section no-print">
+        <h3>
+          <i data-lucide="medal" class="icon-md accent-icon"></i>
+          <span>شارات الإنجاز التعليمي (Gamification Badges)</span>
+        </h3>
+        <div id="badgesGrid" class="badges-grid"></div>
+      </div>
+
+      <div id="addieGrid" class="addie-grid"></div>
+
+      <!-- قسم التغذية الراجعة التشخيصية وتقييم المنصة -->
+      <div class="card glass-card feedback-hub-card" id="feedbackHubCard">
+        <div class="addie-header-row">
+          <div>
+            <h3>
+              <i data-lucide="message-square-heart" class="icon-md accent-icon"></i>
+              <span>التغذية الراجعة التشخيصية وتقويم المنصة</span>
+            </h3>
+            <p class="feedback-sub">
+              تحليل آلي لأدائك في الدرس الحالي مع مساحة لتسجيل ملاحظات المتعلم أو المقوِّم التربوي.
+            </p>
+          </div>
+          <span class="badge-soft" id="diagnosticBadge">تحديث فوري</span>
+        </div>
+
+        <div id="diagnosticFeedbackBox" class="diagnostic-grid"></div>
+
+        <div class="user-feedback-form glass-inset no-print">
+          <h4>أضف تغذيتك الراجعة عن التجربة والمنصة</h4>
+          <div class="rating-row" id="platformRatingRow" role="radiogroup" aria-label="تقييم المنصة">
+            <span class="rating-label">تقييم التجربة:</span>
+            <button type="button" class="star-btn" data-rate="1" aria-label="نجمة 1">★</button>
+            <button type="button" class="star-btn" data-rate="2" aria-label="نجمة 2">★</button>
+            <button type="button" class="star-btn" data-rate="3" aria-label="نجمة 3">★</button>
+            <button type="button" class="star-btn" data-rate="4" aria-label="نجمة 4">★</button>
+            <button type="button" class="star-btn" data-rate="5" aria-label="نجمة 5">★</button>
+            <span id="ratingValueText" class="rating-value">5 / 5</span>
+          </div>
+
+          <div class="feedback-tags-row" id="feedbackTagsRow">
+            <button type="button" class="fb-tag active" data-tag="الشرح مبسط وواضح">الشرح مبسط وواضح</button>
+            <button type="button" class="fb-tag" data-tag="أنماط VARK مفيدة">أنماط VARK مفيدة</button>
+            <button type="button" class="fb-tag" data-tag="الخريطة الذهنية رائعة">الخريطة الذهنية رائعة</button>
+            <button type="button" class="fb-tag" data-tag="أحتاج أمثلة إضافية">أحتاج أمثلة إضافية</button>
+          </div>
+
+          <div class="fb-input-wrap">
+            <textarea
+              id="userFeedbackNote"
+              rows="2"
+              placeholder="اكتبي ملاحظاتك أو مقترحاتك لتطوير الدرس أو المنصة..."
+            ></textarea>
+            <button id="saveFeedbackBtn" class="btn btn-primary btn-sm" type="button">
+              <i data-lucide="send" class="icon-sm"></i>
+              <span>حفظ التغذية الراجعة</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="savedFeedbackList" class="saved-feedback-list"></div>
+      </div>
+
+      <div class="card glass-card certificate-card" id="certificateCard">
+        <div class="certificate-top">
+          <span class="badge-soft">
+            <i data-lucide="award" class="icon-sm"></i>
+            <span>شهادة إنجاز تفاعلية</span>
+          </span>
+          <div class="cert-name-box no-print">
+            <input type="text" id="learnerNameInput" placeholder="اكتبي اسمك ليظهر في الشهادة..." />
+          </div>
+        </div>
+        <div class="certificate-body">
+          <h3>تشهد منصة فهمني الذكية</h3>
+          <p>بأن المتعلم/ة <strong id="certLearnerName">بطل التعلّم الذكي</strong> قد أتمّ دراسة وفهم</p>
+          <div class="cert-lesson-name" id="certLessonTitle">الدرس التفاعلي</div>
+          <div class="cert-meta">
+            <span>النمط التعليمي: <strong id="certVark">بصري</strong></span>
+            <span>الرصيد المكتسب: <strong id="certXp">0 XP</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إعدادات الذكاء الاصطناعي الحقيقي (اختياري) -->
+  <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card glass-card animate__animated animate__zoomIn">
+      <div class="modal-header">
+        <h3 id="aiModalTitle">
+          <i data-lucide="cpu" class="icon-md accent-icon"></i>
+          <span>إعدادات الذكاء الاصطناعي (Gemini API)</span>
+        </h3>
+        <button id="closeAiModal" class="icon-btn glass-btn" type="button" aria-label="إغلاق">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <p class="modal-desc">
+        تعمل المنصة الآن بنظام <strong>التحليل التفاعلي المحلي</strong> مجاناً وبدون إنترنت أو مفاتيح.
+        وإذا أردتِ تفعيل التوليد الحقيقي غير المحدود لأي درس عبر <strong>Google Gemini</strong>، يمكنكِ إدخال مفتاح API من Google AI Studio هنا (يُحفظ محلياً في متصفحك فقط).
+      </p>
+      <div class="form-group">
+        <label for="geminiKeyInput">مفتاح Gemini API (اختياري)</label>
+        <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button id="saveAiKeyBtn" class="btn btn-primary" type="button">حفظ وتفعيل</button>
+        <button id="clearAiKeyBtn" class="btn btn-ghost" type="button">استخدام الوضع المحلي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة التحميل أثناء تحويل الدرس -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box glass-card animate__animated animate__pulse animate__infinite">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">جاري تحليل الدرس وبناء التجربة التفاعلية...</h3>
+      <p id="loadingSub">تصميم الأهداف السلوكية، الخريطة الذهنية، وسيناريو المحاكاة</p>
+    </div>
+  </div>
+
+  <!-- المرشد الذكي العائم (AI Tutor) -->
+  <button id="tutorFab" class="tutor-fab no-print" type="button" title="اسأل المرشد الذكي فهمني">
+    <i data-lucide="bot" class="icon-md"></i>
+    <span>اسأل فهمني</span>
+  </button>
+
+  <aside id="tutorDrawer" class="tutor-drawer glass-card hidden no-print" aria-label="المرشد التعليمي الذكي">
+    <div class="tutor-header">
+      <div class="tutor-title">
+        <i data-lucide="bot" class="icon-md accent-icon"></i>
+        <div>
+          <strong>المرشد الذكي فهمني</strong>
+          <small id="tutorLessonHint">مساعدك الشخصي للدرس</small>
+        </div>
+      </div>
+      <button id="closeTutorBtn" class="icon-btn" type="button" aria-label="إغلاق المرشد">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+    </div>
+
+    <div class="tutor-quick-chips" id="tutorChips">
+      <button class="tutor-chip" data-prompt="بسّط لي الفكرة أكثر" type="button">بسّط لي أكثر</button>
+      <button class="tutor-chip" data-prompt="أعطني مثالاً من الحياة" type="button">مثال حياتي</button>
+      <button class="tutor-chip" data-prompt="لماذا هذا الدرس مهم؟" type="button">لماذا هو مهم؟</button>
+    </div>
+
+    <div id="tutorMessages" class="tutor-messages"></div>
+
+    <form id="tutorForm" class="tutor-input-row">
+      <input type="text" id="tutorInput" placeholder="اسأل أي سؤال عن الدرس الحالي..." autocomplete="off" />
+      <button class="btn btn-primary btn-sm" type="submit" aria-label="إرسال">
+        <i data-lucide="send" class="icon-sm"></i>
+      </button>
+    </form>
+  </aside>
+
+  <!-- حاوية قصاصات الاحتفال -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="data.js?v=5"></script>
+  <script src="engine.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
